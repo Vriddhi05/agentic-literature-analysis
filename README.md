@@ -58,3 +58,18 @@ Open <http://127.0.0.1:8000>. On the first semantic analysis, the model is downl
 - The summaries are extractive, and the gap candidates are prompts for human review rather than systematic-review conclusions.
 - Clusters are illustrative for small collections and should not be interpreted as validated subject taxonomies.
 - Saved-run storage is local JSON intended for a single-user demo.
+
+
+## Architecture diagram
+
+```mermaid
+flowchart LR
+  Upload[PDF, text, or Markdown] --> Extract[Text and page extraction]
+  Extract --> Encode[Cached MiniLM sentence embeddings]
+  Encode --> Cluster[Cosine-threshold clustering]
+  Extract --> Synthesis[Extractive synthesis with source citations]
+  Cluster --> Synthesis
+  Synthesis --> Reports[Saved JSON and downloadable reports]
+  Crossref[Crossref lookup] --> Reports
+  OptionalLLM[Optional configured LLM] -. opt-in only .-> Synthesis
+```
